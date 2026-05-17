@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+    <form id ="deliveryForm">
+      <p>Entrer une commande :</p>
+      <select id="suppliersSelect" required></select>
+      <div id ="articlesDiv">
+
+      </div>
+
+      <button type="button" onclick="submitDeliveryForm()">Envoyer</button>
+    </form>
+  </body>
+
+  <script>
+    let orders = JSON.parse('<?= JSON.stringify(orders) ?>');
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const select = document.getElementById("suppliersSelect");
+
+      // Get supplier names
+      let suppliers = Object.keys(orders);
+
+      for(let i = 0; i < suppliers.length; i++){
+      
+        let option = document.createElement("option");
+
+        option.value = suppliers[i];
+        option.textContent = suppliers[i];
+
+        select.appendChild(option);
+      }
+    });
+
+    suppliersSelect.addEventListener("change", () => {
+      let selectedSupplier = suppliersSelect.value;
+      let articles = orders[selectedSupplier];
+
+      articlesDiv.innerHTML = "";
+
+      articles.forEach(articleData => {
+        let articleDiv = document.createElement("div");
+        let articleLabel = document.createElement("p");
+        let articleBox = document.createElement("input");
+        articleLabel.textContent = articleData.article;
+
+        articleBox.type = "number";
+
+        articlesDiv.appendChild(articleDiv);
+
+        articleDiv.appendChild(articleLabel);
+        articleDiv.appendChild(articleBox);
+      });
+    });
+  </script>
+</html>

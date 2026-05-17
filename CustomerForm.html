@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link href="https://fonts.cdnfonts.com/css/ifc-rail-road" rel="stylesheet">
+    <style>
+      @import url('https://fonts.cdnfonts.com/css/ifc-rail-road');
+      *{
+        padding : 0;
+        margin : 0;
+      }
+      body { 
+        font-family: 'IFC RAILROAD', sans-serif;
+        padding: 1.5em;
+        background-image : url('https://api.jessysztark.com/assets/facture-vierge.png'); 
+        background-size:cover; 
+        background-repeat : no-repeat;
+        background-position : center center;
+      }
+      label{ 
+        display: block;
+        margin-top: 1em;
+      }
+      label p{
+        padding-left : 1em;
+        font-size: 1.4em;
+        background-color : rgba(255,255,255,1);
+        color : rgba(50,50,50,1);
+        // -webkit-text-stroke: 1px rgba(50,50,50,1);
+        letter-spacing : 0.1em;
+        width: full;
+      }
+      input { 
+        width: 100%;
+        background-color : rgba(255,255,255,0.8);
+        border : 0.1em solid rgba(0,0,0,0);
+        border-radius : 1em;
+        padding-top: 1em;
+        padding-bottom : 1em;
+        padding-left: 1em;
+      }
+      button { 
+        margin-top: 1.5em;
+        padding : 0.5em;
+        font-family: 'IFC RAILROAD', sans-serif;
+        font-size: 1.2em;
+        background-color : rgba(255,255,255,0);
+        border : 0.1em solid rgba(0,0,0,1);
+        transition : all 0.2s ease-in-out;
+        border-radius : 1em;
+      }
+      button:hover{
+        transform : scale(110%);
+        background-color : rgba(255,255,255,0.8);
+        cursor : pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="customerForm">
+      <label><p>Civilite:</p>
+        <input name="civilite" placeholder="Monsieur/Madame/Non genré" required>
+      </label>
+      <label><p>Prenom:</p>
+        <input name="firstname" placeholder="Louise" required>
+      </label>
+      <label><p>Nom:</p>
+        <input name="lastname" placeholder="Martinez" required>
+      </label>
+      <label><p>Nom de l'entreprise:</p>
+        <input name="companyname" placeholder="Le Blackvodsky">
+      </label>
+      <label><p>Activite de l'entreprise:</p>
+        <input name="companybusiness" placeholder="Saloon de Blackwater">
+      </label>
+      <label><p>Ville:</p>
+        <input name="town" placeholder="Blackwater">
+      </label>
+      <button type="button" onclick="submitForm()">Envoyer</button>
+    </form>
+    
+    <script>
+      function submitForm() {
+        const form = document.getElementById('customerForm');
+        const formData = Object.fromEntries(new FormData(form).entries());
+        google.script.run.withSuccessHandler(() => {
+          google.script.host.close();
+        }).submitCustomerForm(formData);
+      }
+    </script>
+  </body>
+</html>
